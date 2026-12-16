@@ -50,10 +50,8 @@ img { display: block; max-width: 100%; }
 .desktop-nav a:hover::after { right: 0; }
 .header-cta { justify-self: end; }
 
-/* HUD button: reusable command-interface CTA. Brackets live in ::before, the fill in ::after. */
+/* HUD button: reusable command-interface CTA. Brackets live in ::before, the fill in ::after; hover switches state instantly. */
 .hud-button {
-  --hud-ease: cubic-bezier(.65, 0, .35, 1);
-  --hud-duration: 360ms;
   --hud-bracket: var(--purple-light);
   --hud-arm: .3rem;
   --hud-offset: -1px;
@@ -62,7 +60,6 @@ img { display: block; max-width: 100%; }
   color: var(--white); border: 1px solid rgb(168 135 241 / 32%); background: rgb(111 65 198 / 14%);
   font-family: "Space Mono", ui-monospace, monospace;
   font-size: .66rem; font-weight: 400; letter-spacing: .2em; line-height: 1; text-transform: uppercase; white-space: nowrap;
-  transition: border-color var(--hud-duration) var(--hud-ease), color var(--hud-duration) var(--hud-ease);
 }
 .hud-button::before {
   content: ""; position: absolute; inset: var(--hud-offset); pointer-events: none;
@@ -76,16 +73,14 @@ img { display: block; max-width: 100%; }
     linear-gradient(var(--hud-bracket) 0 0) bottom right / var(--hud-arm) 1px,
     linear-gradient(var(--hud-bracket) 0 0) bottom right / 1px var(--hud-arm);
   background-repeat: no-repeat;
-  transition: opacity var(--hud-duration) var(--hud-ease);
 }
 .hud-button::after {
   content: ""; position: absolute; inset: 0; z-index: -1; background: var(--purple);
-  transform: scaleX(0); transform-origin: left center;
-  transition: transform var(--hud-duration) var(--hud-ease);
+  opacity: 0;
 }
 .hud-button:hover, .hud-button:focus-visible { border-color: var(--purple); }
 .hud-button:hover::before, .hud-button:focus-visible::before { opacity: 0; }
-.hud-button:hover::after, .hud-button:focus-visible::after { transform: scaleX(1); }
+.hud-button:hover::after, .hud-button:focus-visible::after { opacity: 1; }
 .hud-button:focus-visible { outline-offset: 4px; }
 .hud-button:active::after { background: #6338b4; }
 .menu-toggle { display: none; position: relative; z-index: 102; justify-self: end; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; background: transparent; }
