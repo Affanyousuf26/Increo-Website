@@ -51,7 +51,6 @@ img { display: block; max-width: 100%; }
 .header-cta { justify-self: end; }
 
 /* HUD button: reusable command-interface CTA. Brackets live in ::before, the fill in ::after. */
-@property --hud-bracket { syntax: "<color>"; inherits: true; initial-value: #a887f1; }
 .hud-button {
   --hud-ease: cubic-bezier(.65, 0, .35, 1);
   --hud-duration: 360ms;
@@ -61,9 +60,9 @@ img { display: block; max-width: 100%; }
   position: relative; isolation: isolate; display: inline-flex; justify-content: center; align-items: center;
   min-height: 2.75rem; padding: .7rem 1.3rem;
   color: var(--white); border: 1px solid rgb(168 135 241 / 32%); background: rgb(111 65 198 / 14%);
-  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: .66rem; font-weight: 500; letter-spacing: .2em; line-height: 1; text-transform: uppercase; white-space: nowrap;
-  transition: border-color var(--hud-duration) var(--hud-ease), --hud-bracket var(--hud-duration) var(--hud-ease), color var(--hud-duration) var(--hud-ease);
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: .66rem; font-weight: 400; letter-spacing: .2em; line-height: 1; text-transform: uppercase; white-space: nowrap;
+  transition: border-color var(--hud-duration) var(--hud-ease), color var(--hud-duration) var(--hud-ease);
 }
 .hud-button::before {
   content: ""; position: absolute; inset: var(--hud-offset); pointer-events: none;
@@ -245,16 +244,12 @@ img { display: block; max-width: 100%; }
 .product-panel ul { display: grid; gap: .55rem; margin: auto 0 0; padding: 2rem 0 0; list-style: none; }
 .product-panel li { font-size: .75rem; }
 .product-panel li::before { content: "—"; margin-right: .65rem; color: var(--purple); }
-.product-note { max-width: 48rem; margin: 1.25rem 0 0 auto; color: #686868; font-size: .62rem; line-height: 1.55; text-align: right; text-transform: uppercase; letter-spacing: .06em; }
 
 .contact { background: #111; }
 .contact .technical-grid { opacity: .08; mask-image: linear-gradient(to left, black, transparent); }
 .contact__grid { position: relative; z-index: 2; display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(3rem, 10vw, 9rem); }
 .contact__intro h2 { margin: 1.5rem 0 2rem; font-size: clamp(3rem, 6.5vw, 6.5rem); font-weight: 520; letter-spacing: -.07em; line-height: .9; text-transform: uppercase; }
 .contact__intro > p:not(.section-index) { max-width: 30rem; color: var(--muted); line-height: 1.65; }
-.contact__signal { display: flex; align-items: end; gap: .5rem; height: 3rem; margin-top: 4rem; }
-.contact__signal span { width: 2px; background: var(--purple); }
-.contact__signal span:nth-child(1) { height: 25%; }.contact__signal span:nth-child(2) { height: 60%; }.contact__signal span:nth-child(3) { height: 100%; }
 .inquiry-form { align-self: start; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--border); background: rgb(15 15 15 / 82%); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 .field { display: grid; gap: .65rem; margin-bottom: 1.5rem; }
