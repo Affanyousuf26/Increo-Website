@@ -1,18 +1,20 @@
 ---
 import { navigation } from "../../data/navigation";
+import LogoSymbol from "../../assets/increo-logo-symbol.svg";
+import Wordmark from "../../assets/increo-wordmark.svg";
 ---
 
 <header class="site-header" data-header>
   <a class="wordmark" href="#home" aria-label="Increo home">
-    <span class="wordmark__mark" aria-hidden="true">I</span>
-    <span>INCREO</span>
+    <LogoSymbol class="wordmark__mark" aria-hidden="true" />
+    <Wordmark class="wordmark__name" aria-hidden="true" />
   </a>
 
   <nav class="desktop-nav" aria-label="Primary navigation">
     {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
   </nav>
 
-  <a class="header-cta" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+  <a class="header-cta hud-button" href="#contact">Start a conversation</a>
 
   <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
     <span></span><span></span>

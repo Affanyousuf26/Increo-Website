@@ -60,8 +60,7 @@ if (!motionReduced) {
   heroTimeline
     .from(".hero-frame", { opacity: 0, scale: 1.02, duration: 1.1 })
     .from("[data-hero-item]", { opacity: 0, y: 20, duration: 0.75, stagger: 0.1 }, "-=.75")
-    .from(".hero-line > span", { yPercent: 115, duration: 1, stagger: 0.13 }, "-=.65")
-    .from(".hero__section-no", { opacity: 0, x: -12, duration: 0.6 }, "-=.55");
+    .from(".hero-line > span", { yPercent: 115, duration: 1, stagger: 0.13 }, "-=.65");
 
   gsap.to(".hero__image", {
     scale: 1.07,

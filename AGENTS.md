@@ -12,6 +12,8 @@
 - Brand colors are `#6f41c6`, `#0f0f0f`, and `#fafafa`.
 - Use Space Grotesk until commercial web rights for Hanson Bold are confirmed.
 - Do not use Minecrafter in Phase 1.
+- The official wordmark is the vector artwork `src/assets/increo-wordmark.svg` (uses `currentColor`); never typeset the company name in Minecrafter.
+- The official logo symbol is `src/assets/increo-logo-symbol.svg`, also used as `public/favicon.svg`.
 - Never invent customers, contracts, deployments, certifications, patents, awards, performance figures, partnerships, or readiness claims.
 - The supplied pitch deck is the approved source for the current Resilience Stack and product line; do not extend either without another approved source.
 - Label generated and unapproved product imagery as conceptual.

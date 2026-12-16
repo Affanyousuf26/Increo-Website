@@ -1,5 +1,7 @@
 ---
 import { navigation } from "../../data/navigation";
+import LogoSymbol from "../../assets/increo-logo-symbol.svg";
+import Wordmark from "../../assets/increo-wordmark.svg";
 const year = new Date().getFullYear();
 ---
 
@@ -7,7 +9,7 @@ const year = new Date().getFullYear();
   <div class="shell">
     <div class="site-footer__top">
       <div>
-        <a class="wordmark wordmark--footer" href="#home"><span class="wordmark__mark">I</span><span>INCREO</span></a>
+        <a class="wordmark wordmark--footer" href="#home" aria-label="Increo home"><LogoSymbol class="wordmark__mark" aria-hidden="true" /><Wordmark class="wordmark__name" aria-hidden="true" /></a>
         <p>Advanced aerospace and autonomous systems engineering.</p>
       </div>
       <nav aria-label="Footer navigation">

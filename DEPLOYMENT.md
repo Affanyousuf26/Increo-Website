@@ -12,7 +12,7 @@ npm run preview
 ## Environment variables
 
 - `PUBLIC_FORMSPREE_ENDPOINT`: public Formspree submission URL (e.g., `https://formspree.io/f/mzeryazg`). The form remains in safe preview mode when omitted.
-- `SITE_URL`: canonical production origin, without a trailing slash (e.g., `https://increo.in`).
+- `SITE_URL`: canonical production origin, without a trailing slash (e.g., `https://www.increo.co.in`).
 
 ## Vercel Deployment (Recommended)
 
@@ -28,7 +28,7 @@ npm run preview
 3. **Set Environment Variables**:
    Under **Environment Variables**, add:
    - `PUBLIC_FORMSPREE_ENDPOINT` = `https://formspree.io/f/mzeryazg`
-   - `SITE_URL` = `https://increo.in` (or your custom domain / Vercel preview domain)
+   - `SITE_URL` = `https://www.increo.co.in` (or your custom domain / Vercel preview domain)
 4. **Deploy**:
    - Click **Deploy**. Vercel will build and serve the static assets from `dist/` with edge caching and SSL out of the box.
 
