@@ -1,6 +1,8 @@
 ---
 import SectionHeading from "../ui/SectionHeading.astro";
-import { products } from "../../data/products";
+import { Image } from "astro:assets";
+import SwarmScene from "../ui/SwarmScene.astro";
+import { omni, products } from "../../data/products";
 ---
 
 <section class="section products" id="products" aria-labelledby="products-heading">
@@ -13,11 +15,43 @@ import { products } from "../../data/products";
           <div class="product-panel__content">
             <p>{product.category}</p>
             <h3>{product.name}</h3>
+            <figure class:list={["product-panel__figure", { "product-panel__figure--teaser": product.status }]}>
+              {product.status ? (
+                <>
+                  <Image class="product-panel__image" src={product.image} alt={product.imageAlt} format="png" />
+                  <span class="product-panel__status"><i aria-hidden="true"></i>{product.status}</span>
+                </>
+              ) : (
+                <Image
+                  class="product-panel__image"
+                  src={product.image}
+                  alt={product.imageAlt}
+                  widths={[480, 800, 1200]}
+                  sizes="(max-width: 900px) 92vw, 30vw"
+                  format="webp"
+                  quality={85}
+                  loading="lazy"
+                />
+              )}
+            </figure>
             <strong>{product.descriptor}</strong>
             <ul>{product.features.map((feature) => <li>{feature}</li>)}</ul>
           </div>
         </article>
       ))}
     </div>
+
+    <article class="omni-banner" data-reveal aria-labelledby="omni-heading">
+      <SwarmScene />
+      <div class="omni-banner__shade" aria-hidden="true"></div>
+      <div class="omni-banner__content">
+        <div class="omni-banner__meta"><span>{omni.index}</span><span>{omni.code}</span></div>
+        <p class="omni-banner__category">{omni.category}</p>
+        <h3 id="omni-heading">{omni.name}</h3>
+        <p class="omni-banner__tagline">{omni.tagline}</p>
+        <span class="omni-banner__status"><i aria-hidden="true"></i>{omni.status}</span>
+      </div>
+      <span class="omni-banner__concept">Concept visualization</span>
+    </article>
   </div>
 </section>

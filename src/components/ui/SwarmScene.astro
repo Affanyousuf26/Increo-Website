@@ -1,0 +1,80 @@
+---
+/**
+ * Illustrated night-vision swarm scene for the OMNI banner (conceptual, not footage).
+ * Everything is generated at build time, so the scene is identical on every device.
+ */
+const width = 1200;
+const height = 420;
+
+// Deterministic pseudo-random sequence so the tree line never changes between builds.
+const seeded = (seed: number) => () => {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+};
+
+// Rounded, scalloped crowns that drift up and down like a real tree line.
+const treeLine = (seed: number, base: number, amplitude: number, step: number) => {
+  const random = seeded(seed);
+  let level = amplitude * 0.5;
+  let previous = base - level;
+  let path = `M0 ${height} L0 ${previous.toFixed(1)}`;
+  for (let x = 0; x < width + step; x += step) {
+    level = Math.min(amplitude, Math.max(0, level + (random() - 0.5) * amplitude * 0.45));
+    const crown = base - level - random() * step * 0.35;
+    const bulge = step * (0.55 + random() * 0.35);
+    path += ` C${x} ${(previous - bulge).toFixed(1)} ${x + step} ${(crown - bulge).toFixed(1)} ${x + step} ${crown.toFixed(1)}`;
+    previous = crown;
+  }
+  return `${path} L${width} ${height} Z`;
+};
+
+const farTrees = treeLine(7, 336, 54, 15);
+const nearTrees = treeLine(19, 380, 42, 21);
+
+const drones = [
+  { x: 1060, y: 122, tag: "UAV-01", dx: -36, dy: -46, delay: "0s" },
+  { x: 900, y: 206, tag: "UAV-02", dx: 22, dy: -58, delay: "-1.4s" },
+  { x: 770, y: 112, tag: "UAV-03", dx: -34, dy: -40, delay: "-2.6s" },
+  { x: 760, y: 262, tag: "UAV-04", dx: -40, dy: -36, delay: "-0.8s" },
+  { x: 1020, y: 282, tag: "UAV-05", dx: 34, dy: -44, delay: "-3.2s" },
+];
+const bracket = 22;
+---
+
+<svg class="swarm-scene" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="swarm-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f4342" />
+      <stop offset=".55" stop-color="#2f3332" />
+      <stop offset="1" stop-color="#1c1f1e" />
+    </linearGradient>
+    <filter id="swarm-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <symbol id="swarm-drone" viewBox="-20 -10 40 20" overflow="visible">
+      <path d="M-16 -5 h10 M6 -5 h10" stroke="currentColor" stroke-width="1.4" />
+      <path d="M-11 -5 v3 M11 -5 v3 M-11 -2 H11" stroke="currentColor" stroke-width="2" />
+      <rect x="-5" y="-3" width="10" height="5" rx="1.5" fill="currentColor" />
+      <circle cx="0" cy="4" r="1.8" fill="currentColor" />
+      <path d="M-4 2 L-7 7 M4 2 L7 7" stroke="currentColor" stroke-width="1.2" />
+    </symbol>
+  </defs>
+
+  <rect width={width} height={height} fill="url(#swarm-sky)" />
+  <rect width={width} height={height} filter="url(#swarm-grain)" opacity=".16" />
+  <path d={farTrees} fill="#191c1b" />
+  <path d={nearTrees} fill="#0b0c0c" />
+
+  {drones.map((drone) => (
+    <g class="swarm-unit" style={`--swarm-delay: ${drone.delay}`}>
+      <use href="#swarm-drone" x={drone.x - 20} y={drone.y - 10} width="40" height="20" class="swarm-drone" />
+      <path
+        class="swarm-bracket"
+        d={`M${drone.x - bracket} ${drone.y - bracket + 7} v-7 h7 M${drone.x + bracket - 7} ${drone.y - bracket} h7 v7 M${drone.x + bracket} ${drone.y + bracket - 7} v7 h-7 M${drone.x - bracket + 7} ${drone.y + bracket} h-7 v-7`}
+      />
+      <path class="swarm-leader" d={`M${drone.x + (drone.dx < 0 ? -bracket : bracket)} ${drone.y - bracket} L${drone.x + drone.dx * 2} ${drone.y + drone.dy}`} />
+      <text class="swarm-tag" x={drone.x + drone.dx * 2} y={drone.y + drone.dy - 8} text-anchor={drone.dx < 0 ? "end" : "start"}>{drone.tag}</text>
+    </g>
+  ))}
+</svg>
