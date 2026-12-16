@@ -13,7 +13,7 @@ export const resilienceLayers: ResilienceLayer[] = [
     name: "Control Core",
     purpose: "Stability & Decision Backbone",
     architecture: "2 Levels of Safety Architecture",
-    elements: ["Redundant Hardware", "Proprietary UAV OS"],
+    elements: ["Redundant Hardware", "Proprietary Firmware"],
     code: "CTRL",
   },
   {
